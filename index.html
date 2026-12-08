@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="AutoTube AI video workflow dashboard">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>AutoTube AI</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">▶</span><div><b>AutoTube AI</b><small>Creator automation studio</small></div></div>
+    <span class="pill">PHASE 1 · DEMO</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">YOUR VIDEO WORKFLOW</p>
+      <h1>Turn long videos<br><em>into short-form content.</em></h1>
+      <p class="muted">Upload → analyse → clip → caption → review → publish.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>New project</h2><p class="muted">Choose a video you own or have permission to edit.</p></div><span class="step">01</span></div>
+      <label class="drop" for="videoFile">
+        <span class="upload-icon">＋</span>
+        <b id="fileTitle">Choose a video</b>
+        <small id="fileInfo">MP4, MOV or WebM · demo selection only</small>
+        <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm">
+      </label>
+      <div class="grid">
+        <label>Output format<select id="format"><option value="shorts">YouTube Shorts · 9:16</option><option value="landscape">YouTube · 16:9</option></select></label>
+        <label>Target clips<select id="count"><option>3</option><option selected>5</option><option>10</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="captions" checked> Add animated captions</label>
+      <label class="check"><input type="checkbox" id="hooks" checked> Generate hooks, titles and descriptions</label>
+      <button id="createBtn" class="primary">Create editing job <span>→</span></button>
+      <p class="hint" id="notice">Demo mode: this creates a local sample job. Video processing is not connected yet.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Automation pipeline</h2><p class="muted">Your planned workflow</p></div><span class="step">02</span></div>
+      <div class="pipeline">
+        <div><i>1</i><span><b>Analyse video</b><small>Speech-to-text + scene understanding</small></span><span class="state">Planned</span></div>
+        <div><i>2</i><span><b>Find best moments</b><small>Hooks, context and complete thoughts</small></span><span class="state">Planned</span></div>
+        <div><i>3</i><span><b>Edit clips</b><small>Vertical crop, cuts, captions</small></span><span class="state">Planned</span></div>
+        <div><i>4</i><span><b>Prepare YouTube post</b><small>Title, description, hashtags</small></span><span class="state">Planned</span></div>
+        <div><i>5</i><span><b>Publish</b><small>Official YouTube OAuth integration</small></span><span class="state">Not connected</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>Recent jobs</h2><p class="muted">Stored only in this browser demo</p></div><button id="clearBtn" class="text-btn">Clear</button></div>
+      <div id="jobs" class="jobs"><p class="muted empty">No jobs yet. Select a video to create your first demo job.</p></div>
+    </section>
+    <footer>AutoTube AI · Starter build · Never share API keys in this page.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
